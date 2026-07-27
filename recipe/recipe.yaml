@@ -3,18 +3,18 @@ schema_version: 1
 
 context:
   name: django-filebrowser
-  version: "4.0.3"
+  version: 5.0.0
 
 package:
   name: ${{ name|lower }}
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/django-filebrowser-${{ version }}.tar.gz
-  sha256: 5ed8da98fc9c5361a1e39e18908cc007d8bae77dd891c9fbe87d8aa9892d7656
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 0da016aeea8be0e51050aae9467e81ca4508f803bc1e97bc0c5df78ed04196bc
 
 build:
-  number: 4
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -25,10 +25,9 @@ requirements:
     - setuptools
   run:
     - python >=${{ python_min }},<4.0
-    - django-grappelli >=3.0,<3.1
+    - django-grappelli >=4.0,<4.1
     - pillow
-    - six
-
+    - django
 tests:
   - python:
       imports:
